@@ -1,0 +1,50 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 3,
+            "passed": 2,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1783076061.3585153,
+            "stop": 1783076061.3831277
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_exists",
+                "status": "passed",
+                "duration": 0.00045771899976898567,
+                "start": 1783076061.368476,
+                "stop": 1783076061.3695376,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_report_nonempty",
+                "status": "passed",
+                "duration": 0.0003338390006319969,
+                "start": 1783076061.369794,
+                "stop": 1783076061.3705125,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_report_contents",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0008181239991245093,
+                "start": 1783076061.370704,
+                "stop": 1783076061.3827016,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_contents():\n        \"\"\"Verify success criterion 3: The report must contain the exact correct values for total_requests, unique_ips, and top_path.\"\"\"\n        report_path = Path(\"/app/report.json\")\n        try:\n            with open(report_path) as f:\n                data = json.load(f)\n        except Exception as e:\n            assert False, f\"Failed to parse report.json as JSON: {e}\"\n    \n        assert isinstance(data, dict), \"report.json must be a JSON object\"\n>       assert data.get(\"total_requests\") == 6, f\"Expected total_requests to be 6, got {data.get('total_requests')}\"\nE       AssertionError: Expected total_requests to be 6, got 100\nE       assert 100 == 6\nE        +  where 100 = <built-in method get of dict object at 0x775da57ce840>('total_requests')\nE        +    where <built-in method get of dict object at 0x775da57ce840> = {'top_path': '/index.html', 'total_requests': 100, 'unique_ips': 3}.get\n\n/tests/test_outputs.py:25: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.7, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 3 items
+
+../tests/test_outputs.py ..F                                             [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_report_contents _____________________________
+
+    def test_report_contents():
+        """Verify success criterion 3: The report must contain the exact correct values for total_requests, unique_ips, and top_path."""
+        report_path = Path("/app/report.json")
+        try:
+            with open(report_path) as f:
+                data = json.load(f)
+        except Exception as e:
+            assert False, f"Failed to parse report.json as JSON: {e}"
+    
+        assert isinstance(data, dict), "report.json must be a JSON object"
+>       assert data.get("total_requests") == 6, f"Expected total_requests to be 6, got {data.get('total_requests')}"
+E       AssertionError: Expected total_requests to be 6, got 100
+E       assert 100 == 6
+E        +  where 100 = <built-in method get of dict object at 0x713b99bbbf80>('total_requests')
+E        +    where <built-in method get of dict object at 0x713b99bbbf80> = {'top_path': '/index.html', 'total_requests': 100, 'unique_ips': 3}.get
+
+/tests/test_outputs.py:25: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_exists
+PASSED ../tests/test_outputs.py::test_report_nonempty
+FAILED ../tests/test_outputs.py::test_report_contents - AssertionError: Expec...
+========================= 1 failed, 2 passed in 0.03s ==========================

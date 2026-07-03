@@ -1,0 +1,56 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 3,
+            "passed": 0,
+            "failed": 3,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1783075309.0601053,
+            "stop": 1783075309.108003
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_exists",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0006927800000084972,
+                "start": 1783075309.0716333,
+                "stop": 1783075309.0846393,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_exists():\n        \"\"\"Verify success criterion 1: The report must be saved as a valid JSON file at the absolute path /app/report.json.\"\"\"\n>       assert Path(\"/app/report.json\").exists(), \"no report.json found\"\nE       AssertionError: no report.json found\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/app/report.json').exists\nE        +      where PosixPath('/app/report.json') = Path('/app/report.json')\n\n/tests/test_outputs.py:7: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_report_nonempty",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0004703489998973964,
+                "start": 1783075309.0848882,
+                "stop": 1783075309.1040242,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_nonempty():\n        \"\"\"Verify success criterion 2: The report must contain a non-empty JSON object.\"\"\"\n>       assert Path(\"/app/report.json\").stat().st_size > 0, \"report.json is empty\"\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:12: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = PosixPath('/app/report.json')\n\n    def stat(self, *, follow_symlinks=True):\n        \"\"\"\n        Return the result of the stat() system call on this path, like\n        os.stat() does.\n        \"\"\"\n>       return os.stat(self, follow_symlinks=follow_symlinks)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'\n\n/usr/local/lib/python3.12/pathlib.py:840: FileNotFoundError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_report_contents",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00042805700013559544,
+                "start": 1783075309.1042514,
+                "stop": 1783075309.1074533,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_contents():\n        \"\"\"Verify success criterion 3: The report must contain the exact correct values for total_requests, unique_ips, and top_path.\"\"\"\n        report_path = Path(\"/app/report.json\")\n        try:\n>           with open(report_path) as f:\n                 ^^^^^^^^^^^^^^^^^\nE           FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'\n\n/tests/test_outputs.py:19: FileNotFoundError\n\nDuring handling of the above exception, another exception occurred:\n\n    def test_report_contents():\n        \"\"\"Verify success criterion 3: The report must contain the exact correct values for total_requests, unique_ips, and top_path.\"\"\"\n        report_path = Path(\"/app/report.json\")\n        try:\n            with open(report_path) as f:\n                data = json.load(f)\n        except Exception as e:\n>           assert False, f\"Failed to parse report.json as JSON: {e}\"\nE           AssertionError: Failed to parse report.json as JSON: [Errno 2] No such file or directory: '/app/report.json'\nE           assert False\n\n/tests/test_outputs.py:22: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

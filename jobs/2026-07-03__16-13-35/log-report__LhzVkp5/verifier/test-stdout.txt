@@ -1,0 +1,74 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.7, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 3 items
+
+../tests/test_outputs.py FFF                                             [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_report_exists ______________________________
+
+    def test_report_exists():
+        """Verify success criterion 1: The report must be saved as a valid JSON file at the absolute path /app/report.json."""
+>       assert Path("/app/report.json").exists(), "no report.json found"
+E       AssertionError: no report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+E        +      where PosixPath('/app/report.json') = Path('/app/report.json')
+
+/tests/test_outputs.py:7: AssertionError
+_____________________________ test_report_nonempty _____________________________
+
+    def test_report_nonempty():
+        """Verify success criterion 2: The report must contain a non-empty JSON object."""
+>       assert Path("/app/report.json").stat().st_size > 0, "report.json is empty"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/app/report.json')
+
+    def stat(self, *, follow_symlinks=True):
+        """
+        Return the result of the stat() system call on this path, like
+        os.stat() does.
+        """
+>       return os.stat(self, follow_symlinks=follow_symlinks)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'
+
+/usr/local/lib/python3.12/pathlib.py:840: FileNotFoundError
+_____________________________ test_report_contents _____________________________
+
+    def test_report_contents():
+        """Verify success criterion 3: The report must contain the exact correct values for total_requests, unique_ips, and top_path."""
+        report_path = Path("/app/report.json")
+        try:
+>           with open(report_path) as f:
+                 ^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'
+
+/tests/test_outputs.py:19: FileNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+    def test_report_contents():
+        """Verify success criterion 3: The report must contain the exact correct values for total_requests, unique_ips, and top_path."""
+        report_path = Path("/app/report.json")
+        try:
+            with open(report_path) as f:
+                data = json.load(f)
+        except Exception as e:
+>           assert False, f"Failed to parse report.json as JSON: {e}"
+E           AssertionError: Failed to parse report.json as JSON: [Errno 2] No such file or directory: '/app/report.json'
+E           assert False
+
+/tests/test_outputs.py:22: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_report_exists - AssertionError: no repo...
+FAILED ../tests/test_outputs.py::test_report_nonempty - FileNotFoundError: [E...
+FAILED ../tests/test_outputs.py::test_report_contents - AssertionError: Faile...
+============================== 3 failed in 0.05s ===============================
